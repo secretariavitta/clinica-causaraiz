@@ -1,0 +1,1844 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quando o Corpo Fala — Tarsila Domene</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════════════════════ */
+:root {
+  --v:    #2D5A3D;
+  --vm:   #4A7A5A;
+  --vl:   #7FA88A;
+  --vll:  #B8D4C0;
+  --a:    #C9B99A;
+  --al:   #E8DED0;
+  --all:  #F5F0E8;
+  --cr:   #F7F3EE;
+  --crb:  #EDE7DC;
+  --w:    #FDFBF8;
+  --ink:  #2A2A2A;
+  --ink2: #5C5C5C;
+  --ink3: #9A9A9A;
+  --terra:#7A3B1E;
+  --terral:#FDF0E8;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Lora', Georgia, serif;
+  background: var(--w);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.75;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════════════════════ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+.reveal.visible { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: .15s; }
+.reveal-delay-2 { transition-delay: .3s; }
+.reveal-delay-3 { transition-delay: .45s; }
+.reveal-delay-4 { transition-delay: .6s; }
+
+/* ═══════════════════════════════════════════════════════════
+   GRAIN TEXTURE OVERLAY
+═══════════════════════════════════════════════════════════ */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: .025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TYPOGRAPHY
+═══════════════════════════════════════════════════════════ */
+.display {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  letter-spacing: -.02em;
+}
+.serif { font-family: 'Lora', Georgia, serif; }
+.sans { font-family: 'DM Sans', sans-serif; }
+
+/* ═══════════════════════════════════════════════════════════
+   GLOBAL LAYOUT
+═══════════════════════════════════════════════════════════ */
+.container { max-width: 760px; margin: 0 auto; padding: 0 28px; }
+.container-wide { max-width: 1040px; margin: 0 auto; padding: 0 28px; }
+.container-narrow { max-width: 620px; margin: 0 auto; padding: 0 28px; }
+
+/* ═══════════════════════════════════════════════════════════
+   ① COVER
+═══════════════════════════════════════════════════════════ */
+.cover {
+  min-height: 100vh;
+  background: var(--v);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0 60px;
+}
+
+/* Botanical circles */
+.cover-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgba(201,185,154,.15);
+  pointer-events: none;
+}
+.cc1 { width: 600px; height: 600px; right: -200px; top: -150px; }
+.cc2 { width: 360px; height: 360px; right: -60px; bottom: -80px; border-color: rgba(201,185,154,.08); }
+.cc3 { width: 180px; height: 180px; left: 60px; bottom: 80px; border-color: rgba(201,185,154,.1); }
+.cc4 { width: 80px; height: 80px; left: 200px; top: 120px; border-color: rgba(255,255,255,.06); }
+
+.cover-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--a);
+  opacity: .75;
+  margin-bottom: 32px;
+}
+
+.cover-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 8vw, 88px);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  margin-bottom: 12px;
+}
+
+.cover-title em {
+  color: var(--a);
+  font-style: italic;
+}
+
+.cover-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 300;
+  color: rgba(255,255,255,.55);
+  line-height: 1.4;
+  margin-bottom: 48px;
+  font-style: italic;
+  max-width: 560px;
+}
+
+.cover-line {
+  width: 60px;
+  height: 1px;
+  background: var(--a);
+  margin-bottom: 32px;
+  opacity: .6;
+}
+
+.cover-meta {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,.35);
+  letter-spacing: .5px;
+}
+
+.cover-scroll {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.cover-scroll span {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.25);
+}
+.scroll-arrow {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, rgba(201,185,154,.4), transparent);
+  animation: scrollDown 2s ease-in-out infinite;
+}
+@keyframes scrollDown {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ② ESPELHO DA DOR
+═══════════════════════════════════════════════════════════ */
+.mirror {
+  background: var(--cr);
+  padding: 100px 0;
+  position: relative;
+}
+
+.mirror::before {
+  content: '"';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 360px;
+  color: var(--crb);
+  position: absolute;
+  top: -60px;
+  left: -20px;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.mirror-inner { position: relative; z-index: 1; }
+
+.section-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--a);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.mirror-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 5vw, 52px);
+  font-weight: 400;
+  color: var(--v);
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  margin-bottom: 40px;
+}
+
+.symptom-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin: 40px 0;
+}
+
+.symptom-item {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--al);
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  font-size: 15px;
+  color: var(--ink2);
+}
+.symptom-item:nth-child(odd) { padding-right: 32px; }
+.symptom-item:nth-child(even) { padding-left: 32px; border-left: 1px solid var(--al); }
+
+.symptom-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--vl);
+  flex-shrink: 0;
+  margin-top: 7px;
+}
+
+.mirror-kicker {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(20px, 3.5vw, 30px);
+  font-style: italic;
+  color: var(--v);
+  line-height: 1.4;
+  border-left: 3px solid var(--a);
+  padding-left: 24px;
+  margin: 48px 0;
+}
+
+.body-text {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--ink2);
+  margin-bottom: 20px;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ③ O PROBLEMA COM A ABORDAGEM CONVENCIONAL
+═══════════════════════════════════════════════════════════ */
+.problem {
+  background: var(--v);
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.problem::after {
+  content: '';
+  position: absolute;
+  right: -100px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.04);
+}
+
+.problem-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5.5vw, 58px);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin-bottom: 48px;
+}
+
+.problem-title em { color: var(--a); font-style: italic; }
+
+.problem-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.problem-item {
+  padding: 28px 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.problem-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 300;
+  color: var(--a);
+  opacity: .4;
+  line-height: 1;
+  margin-top: 4px;
+}
+
+.problem-content h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 6px;
+  letter-spacing: .2px;
+}
+
+.problem-content p {
+  font-size: 14px;
+  color: rgba(255,255,255,.45);
+  line-height: 1.65;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ④ INTRODUÇÃO DO MÉTODO
+═══════════════════════════════════════════════════════════ */
+.method-intro {
+  background: var(--w);
+  padding: 100px 0;
+}
+
+.method-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5.5vw, 58px);
+  font-weight: 300;
+  color: var(--v);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin-bottom: 40px;
+}
+
+.method-title em { font-style: italic; color: var(--a); }
+
+.method-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, var(--al), transparent);
+  margin: 48px 0;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin: 48px 0;
+  background: var(--al);
+}
+
+.pillar {
+  background: var(--w);
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: background .25s;
+}
+
+.pillar::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--vl);
+  opacity: 0;
+  transition: opacity .25s;
+}
+
+.pillar:hover { background: var(--cr); }
+.pillar:hover::before { opacity: 1; }
+
+.pillar-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--all);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+
+.pillar h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--v);
+  margin-bottom: 10px;
+}
+
+.pillar p {
+  font-size: 14px;
+  color: var(--ink3);
+  line-height: 1.65;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ⑤ PONTO A — A HISTÓRIA DA RENATA
+═══════════════════════════════════════════════════════════ */
+.story-cover {
+  background: var(--crb);
+  padding: 80px 0 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.story-cover::before {
+  content: 'A';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 500px;
+  font-weight: 300;
+  color: rgba(45,90,61,.06);
+  position: absolute;
+  right: -60px;
+  bottom: -80px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.story-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--v);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 2px;
+  margin-bottom: 28px;
+}
+
+.story-tag.point-b { background: var(--vm); }
+
+.story-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 7vw, 76px);
+  font-weight: 300;
+  color: var(--v);
+  line-height: 1;
+  letter-spacing: -.02em;
+  margin-bottom: 16px;
+}
+
+.story-name em { font-style: italic; color: var(--a); }
+
+.story-subtitle {
+  font-family: 'Lora', serif;
+  font-size: 18px;
+  color: var(--ink2);
+  font-style: italic;
+  margin-bottom: 40px;
+  max-width: 540px;
+  line-height: 1.55;
+}
+
+.story-stats {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid var(--al);
+  margin-top: 48px;
+}
+
+.stat {
+  flex: 1;
+  padding: 24px 0;
+  border-right: 1px solid var(--al);
+  text-align: center;
+}
+.stat:last-child { border-right: none; }
+
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: var(--v);
+  display: block;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--ink3);
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   NARRATIVE SECTIONS
+═══════════════════════════════════════════════════════════ */
+.narrative {
+  padding: 80px 0;
+}
+
+.narrative-alt { background: var(--cr); }
+.narrative-dark {
+  background: var(--ink);
+  padding: 80px 0;
+}
+
+.chapter-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--a);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.chapter-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--al);
+  max-width: 60px;
+}
+
+.narrative-dark .chapter-label { color: rgba(201,185,154,.5); }
+.narrative-dark .chapter-label::after { background: rgba(255,255,255,.08); }
+
+.narrative-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(26px, 4.5vw, 44px);
+  font-weight: 400;
+  color: var(--v);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  margin-bottom: 32px;
+}
+
+.narrative-dark .narrative-headline { color: #fff; }
+
+/* Pull quote */
+.pull-quote {
+  margin: 48px 0;
+  padding: 32px 40px;
+  background: var(--v);
+  position: relative;
+  border-radius: 2px;
+}
+
+.pull-quote::before {
+  content: '"';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 120px;
+  color: rgba(201,185,154,.2);
+  position: absolute;
+  top: -10px;
+  left: 20px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.pull-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 400;
+  font-style: italic;
+  color: #fff;
+  line-height: 1.5;
+  position: relative;
+  z-index: 1;
+}
+
+.pull-quote .attribution {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: rgba(255,255,255,.4);
+  letter-spacing: 1px;
+  margin-top: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Inline quote — sidebar style */
+.inline-quote {
+  border-left: 3px solid var(--a);
+  padding: 4px 0 4px 24px;
+  margin: 32px 0;
+}
+.inline-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(17px, 2.5vw, 22px);
+  font-style: italic;
+  color: var(--v);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   INVESTIGATION SECTION
+═══════════════════════════════════════════════════════════ */
+.investigation {
+  background: var(--w);
+  padding: 80px 0;
+}
+
+.inv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 40px 0;
+}
+
+.inv-card {
+  background: var(--cr);
+  border: 1px solid var(--al);
+  padding: 28px;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.inv-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+
+.inv-card.bio::before { background: var(--v); }
+.inv-card.psico::before { background: var(--vm); }
+.inv-card.mental::before { background: var(--vl); }
+.inv-card.espir::before { background: var(--a); }
+
+.inv-card-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 12px;
+}
+
+.inv-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--v);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.inv-card p {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.65;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.inv-finding {
+  margin-top: 14px;
+  padding: 10px 14px;
+  background: rgba(45,90,61,.06);
+  border-radius: 2px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: var(--v);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TREATMENT PLAN
+═══════════════════════════════════════════════════════════ */
+.treatment {
+  background: var(--crb);
+  padding: 80px 0;
+}
+
+.treatment-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4.5vw, 44px);
+  font-weight: 400;
+  color: var(--v);
+  line-height: 1.2;
+  margin-bottom: 48px;
+}
+
+.tx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  background: var(--al);
+  margin: 48px 0;
+}
+
+.tx-card {
+  background: var(--w);
+  padding: 28px 24px;
+}
+
+.tx-icon {
+  font-size: 24px;
+  margin-bottom: 14px;
+  display: block;
+}
+
+.tx-card h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--v);
+  letter-spacing: .5px;
+  margin-bottom: 10px;
+}
+
+.tx-card ul {
+  list-style: none;
+  padding: 0;
+}
+
+.tx-card ul li {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--ink2);
+  padding: 5px 0;
+  border-bottom: 1px solid var(--all);
+  line-height: 1.45;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.tx-card ul li::before {
+  content: '·';
+  color: var(--vl);
+  font-size: 18px;
+  line-height: 1.1;
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   TIMELINE
+═══════════════════════════════════════════════════════════ */
+.timeline {
+  position: relative;
+  margin: 48px 0;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 24px;
+  top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, var(--v), var(--vl), var(--al));
+}
+
+.tl-item {
+  padding: 0 0 40px 68px;
+  position: relative;
+}
+
+.tl-dot {
+  position: absolute;
+  left: 16px;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--v);
+  border: 3px solid var(--w);
+  box-shadow: 0 0 0 1px var(--v);
+}
+
+.tl-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--a);
+  margin-bottom: 8px;
+}
+
+.tl-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--v);
+  margin-bottom: 10px;
+}
+
+.tl-text {
+  font-size: 14px;
+  color: var(--ink2);
+  font-family: 'DM Sans', sans-serif;
+  line-height: 1.7;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ⑥ PONTO B — A TRANSFORMAÇÃO
+═══════════════════════════════════════════════════════════ */
+.transformation {
+  background: var(--v);
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.transformation::before {
+  content: 'B';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 600px;
+  font-weight: 300;
+  color: rgba(255,255,255,.03);
+  position: absolute;
+  right: -100px;
+  bottom: -100px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.transformation-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5.5vw, 60px);
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin-bottom: 48px;
+}
+
+.transformation-title em { color: var(--a); font-style: italic; }
+
+.result-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 40px 0;
+}
+
+.result-item {
+  padding: 24px 0;
+  border-bottom: 1px solid rgba(255,255,255,.07);
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: center;
+}
+
+.result-label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: rgba(255,255,255,.6);
+}
+
+.result-change {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.result-before {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: rgba(255,255,255,.25);
+  text-decoration: line-through;
+}
+
+.result-after {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--a);
+  font-weight: 500;
+}
+
+.result-arrow {
+  color: rgba(255,255,255,.2);
+  font-size: 12px;
+}
+
+.testimony-block {
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 2px;
+  padding: 40px 44px;
+  margin: 48px 0;
+  position: relative;
+}
+
+.testimony-block::before {
+  content: '"';
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 100px;
+  color: rgba(201,185,154,.25);
+  position: absolute;
+  top: -10px;
+  left: 24px;
+  line-height: 1;
+}
+
+.testimony-block p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(18px, 2.8vw, 26px);
+  font-style: italic;
+  color: rgba(255,255,255,.85);
+  line-height: 1.55;
+  position: relative;
+  z-index: 1;
+}
+
+.testimony-block .who {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: rgba(255,255,255,.3);
+  margin-top: 20px;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ⑦ COMO FUNCIONA — OS CICLOS
+═══════════════════════════════════════════════════════════ */
+.how-it-works {
+  background: var(--w);
+  padding: 100px 0;
+}
+
+.how-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(30px, 5vw, 52px);
+  font-weight: 300;
+  color: var(--v);
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  margin-bottom: 16px;
+}
+
+.how-title em { font-style: italic; color: var(--a); }
+
+.phases-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  background: var(--al);
+  margin: 60px 0;
+}
+
+.phase {
+  background: var(--cr);
+  padding: 28px 20px;
+  text-align: center;
+  position: relative;
+}
+
+.phase-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--vll);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.phase h4 {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--v);
+  letter-spacing: .5px;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.phase p {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: var(--ink3);
+  line-height: 1.5;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ⑧ CTA
+═══════════════════════════════════════════════════════════ */
+.cta-section {
+  background: var(--cr);
+  padding: 100px 0;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  border: 1px solid var(--al);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+.cta-section::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px solid var(--al);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cta-inner { position: relative; z-index: 1; }
+
+.cta-eyebrow {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--a);
+  margin-bottom: 24px;
+  display: block;
+}
+
+.cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5.5vw, 60px);
+  font-weight: 300;
+  color: var(--v);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin-bottom: 20px;
+}
+
+.cta-title em { font-style: italic; color: var(--a); }
+
+.cta-body {
+  font-family: 'Lora', serif;
+  font-size: 17px;
+  color: var(--ink2);
+  line-height: 1.75;
+  max-width: 540px;
+  margin: 0 auto 48px;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--v);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: .5px;
+  padding: 18px 40px;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background .25s, transform .2s;
+  cursor: pointer;
+  border: none;
+}
+
+.cta-btn:hover {
+  background: var(--vm);
+  transform: translateY(-1px);
+}
+
+.cta-btn .arrow { transition: transform .2s; }
+.cta-btn:hover .arrow { transform: translateX(4px); }
+
+.cta-sub {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: var(--ink3);
+  margin-top: 20px;
+  letter-spacing: .5px;
+}
+
+.cta-what {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  margin: 48px 0;
+  flex-wrap: wrap;
+}
+
+.cta-what-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--ink2);
+}
+
+.cta-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--vll);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--v);
+  flex-shrink: 0;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════════ */
+.footer {
+  background: var(--v);
+  padding: 48px 0;
+  text-align: center;
+}
+
+.footer-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 300;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.footer-title {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.35);
+  margin-bottom: 24px;
+}
+
+.footer-disclaimer {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  color: rgba(255,255,255,.2);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════════ */
+@media (max-width: 680px) {
+  .symptom-list { grid-template-columns: 1fr; }
+  .symptom-item:nth-child(even) { padding-left: 0; border-left: none; }
+  .pillar-grid { grid-template-columns: 1fr; }
+  .inv-grid { grid-template-columns: 1fr; }
+  .tx-grid { grid-template-columns: 1fr; }
+  .phases-row { grid-template-columns: 1fr; }
+  .result-item { grid-template-columns: 1fr; }
+  .cover-title { font-size: 52px; }
+  .pull-quote { padding: 24px 24px; }
+  .testimony-block { padding: 28px 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     ① CAPA
+══════════════════════════════════════════════ -->
+<section class="cover">
+  <div class="cc1 cover-circle"></div>
+  <div class="cc2 cover-circle"></div>
+  <div class="cc3 cover-circle"></div>
+  <div class="cc4 cover-circle"></div>
+
+  <div class="container">
+    <p class="cover-eyebrow reveal">Tarsila Domene · Saúde Integrativa</p>
+
+    <h1 class="cover-title reveal reveal-delay-1">
+      Quando o<br>Corpo <em>Fala</em>
+    </h1>
+
+    <p class="cover-subtitle reveal reveal-delay-2">
+      Entenda como cuidar da sua saúde de verdade através do Método CAUSA RAIZ.
+    </p>
+
+    <div class="cover-line reveal reveal-delay-3"></div>
+
+    <p class="cover-meta sans reveal reveal-delay-4">
+      Um guia sobre o Método CAUSA RAIZ · Tarsila Domene
+    </p>
+  </div>
+
+  <div class="cover-scroll">
+    <span>Leia</span>
+    <div class="scroll-arrow"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     ② ESPELHO DA DOR
+══════════════════════════════════════════════ -->
+<section class="mirror">
+  <div class="container mirror-inner">
+    <span class="section-eyebrow reveal">Isso soa familiar?</span>
+
+    <h2 class="mirror-title reveal">
+      Você está cansada de não ter resposta.
+    </h2>
+
+    <p class="body-text reveal">
+      Os exames voltam normais. O médico diz que é estresse. Você sai do consultório com uma prescrição para dormir melhor, uma sugestão de fazer yoga — e com a sensação incômoda de que ninguém realmente olhou para o que está acontecendo.
+    </p>
+    <p class="body-text reveal">
+      Mas o corpo continua falando. A cada semana, um sintoma diferente. A cada mês, um pouco mais de energia que vai embora e não volta. E no fundo, uma voz que pergunta: <em>por que eu continuo assim?</em>
+    </p>
+
+    <div class="inline-quote reveal">
+      <p>"Eu já não me lembro de acordar descansada. Isso se tornou o meu normal."</p>
+    </div>
+
+    <div class="symptom-list reveal">
+      <div class="symptom-item"><div class="symptom-dot"></div>Fadiga que não passa com descanso</div>
+      <div class="symptom-item"><div class="symptom-dot"></div>Insônia ou sono que não restaura</div>
+      <div class="symptom-item"><div class="symptom-dot"></div>Ansiedade sem motivo aparente</div>
+      <div class="symptom-item"><div class="symptom-dot"></div>Ganho de peso que não cede</div>
+      <div class="symptom-item"><div class="symptom-dot"></div>Intestino desregulado</div>
+      <div class="symptom-item"><div class="symptom-dot"></div>Dores sem explicação clínica</div>
+      <div class="symptom-item"><div class="symptom-dot"></div>Irritabilidade que te assusta</div>
+      <div class="symptom-item"><div class="symptom-dot"></div>Sensação de estar fora do eixo</div>
+      <div class="symptom-item"><div class="symptom-dot"></div>Hormônios desregulados</div>
+      <div class="symptom-item"><div class="symptom-dot"></div>Vazio de energia ou de sentido</div>
+    </div>
+
+    <p class="body-text reveal">
+      Se você se reconheceu em algum desses sintomas — especialmente se já tentou muita coisa sem encontrar a raiz do problema — este material foi escrito para você.
+    </p>
+
+    <div class="pull-quote reveal">
+      <p>O problema não é que o seu corpo está quebrando. O problema é que ninguém ainda fez a pergunta certa: <em>de onde isso vem?</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     ③ O PROBLEMA COM A ABORDAGEM CONVENCIONAL
+══════════════════════════════════════════════ -->
+<section class="problem">
+  <div class="container">
+    <h2 class="problem-title reveal">
+      Por que tratar o sintoma<br>
+      <em>não é suficiente</em>
+    </h2>
+
+    <div class="problem-list">
+      <div class="problem-item reveal">
+        <div class="problem-num">01</div>
+        <div class="problem-content">
+          <h4>O sintoma é a mensagem — não o problema</h4>
+          <p>Quando o corpo cria um sintoma, está tentando comunicar um desequilíbrio em alguma camada — biológica, emocional, mental ou espiritual. Suprimir o sintoma sem investigar a origem é como desligar o alarme sem apagar o incêndio.</p>
+        </div>
+      </div>
+      <div class="problem-item reveal">
+        <div class="problem-num">02</div>
+        <div class="problem-content">
+          <h4>A medicina convencional olha por partes</h4>
+          <p>O cardiologista olha o coração. O endocrinologista olha os hormônios. O gastro olha o intestino. Ninguém olha a pessoa como um sistema vivo onde tudo se conecta — e onde uma emoção não processada pode criar inflamação no corpo.</p>
+        </div>
+      </div>
+      <div class="problem-item reveal">
+        <div class="problem-num">03</div>
+        <div class="problem-content">
+          <h4>Exames normais não significam saúde plena</h4>
+          <p>Muito do que mantém o adoecimento não aparece em exame de sangue. Padrões de crença, emoções represadas, conflitos não resolvidos e desconexão de propósito têm impacto real na biologia — mas são invisíveis no hemograma.</p>
+        </div>
+      </div>
+      <div class="problem-item reveal">
+        <div class="problem-num">04</div>
+        <div class="problem-content">
+          <h4>Sem investigar a origem, o sintoma sempre volta</h4>
+          <p>Você toma o remédio, melhora, para, e o problema retorna. Às vezes de outro jeito, às vezes com outro nome. Porque o que o sustentava continua intacto — à espera de ser visto e tratado.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     ④ O MÉTODO
+══════════════════════════════════════════════ -->
+<section class="method-intro">
+  <div class="container">
+    <span class="section-eyebrow reveal">Uma abordagem diferente</span>
+
+    <h2 class="method-title reveal">
+      O Método <em>CAUSA RAIZ</em><br>começa onde os outros param.
+    </h2>
+
+    <p class="body-text reveal">
+      Em vez de perguntar "qual remédio resolve isso?", o Método CAUSA RAIZ pergunta: <strong>o que está sustentando esse processo?</strong> Ele investiga o sintoma como linguagem — e rastreia a origem do adoecimento em quatro dimensões que se afetam o tempo todo.
+    </p>
+
+    <div class="method-divider reveal"></div>
+
+    <div class="pillar-grid">
+      <div class="pillar reveal">
+        <div class="pillar-icon">🌿</div>
+        <h4>Biológico</h4>
+        <p>O corpo físico — terreno, inflamação, hormônios, intestino, energia. O que os exames mostram e o que eles escondem.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-1">
+        <div class="pillar-icon">💛</div>
+        <h4>Psicoemocional</h4>
+        <p>As emoções, os vínculos, as perdas e os padrões afetivos que se inscrevem no corpo quando não encontram outro lugar para ir.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-2">
+        <div class="pillar-icon">🧠</div>
+        <h4>Mental</h4>
+        <p>As crenças, as narrativas internas e a postura diante da vida — o que a mente acredita que o corpo acaba encenando.</p>
+      </div>
+      <div class="pillar reveal reveal-delay-3">
+        <div class="pillar-icon">✨</div>
+        <h4>Espiritual</h4>
+        <p>O sentido, o propósito e o alinhamento — o que acontece com o corpo quando a vida vivida contradiz quem a pessoa realmente é.</p>
+      </div>
+    </div>
+
+    <p class="body-text reveal">
+      Cada caso é lido pelos quatro pilares. Mas o que define o ponto de partida do tratamento é o <strong>pilar dominante</strong> — onde o sistema está mais comprometido agora — e o <strong>pilar mantenedor</strong> — o que impede a melhora real, mesmo quando tudo o mais já foi tratado.
+    </p>
+
+    <div class="inline-quote reveal">
+      <p>A origem do sintoma raramente está em uma única camada. O tratamento que funciona também não pode ser.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     ⑤ PONTO A — A HISTÓRIA DE RENATA
+══════════════════════════════════════════════ -->
+<section class="story-cover">
+  <div class="container">
+    <div class="story-tag reveal">A chegada</div>
+
+    <h2 class="story-name reveal">
+      Renata, <em>47.</em>
+    </h2>
+
+    <p class="story-subtitle reveal">
+      "Eu me sinto bem para nada. Fiz todos os exames, está tudo normal. Mas eu estou cada dia pior."
+    </p>
+
+    <p class="body-text reveal">
+      Renata chegou ao consultório no início de 2024, após três anos de sintomas que nenhum especialista tinha conseguido explicar de forma satisfatória. Eram três anos de tentativas — e de uma sensação crescente de que não havia resposta.
+    </p>
+
+    <div class="story-stats reveal">
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Anos de sintomas</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">7+</span>
+        <span class="stat-label">Especialistas consultados</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Medicações diferentes</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">0</span>
+        <span class="stat-label">Diagnóstico que fechava</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="narrative narrative-alt">
+  <div class="container">
+    <div class="chapter-label reveal">O antes</div>
+    <h3 class="narrative-headline reveal">A vida que ela descrevia</h3>
+
+    <p class="body-text reveal">
+      Antes de 2021, Renata era professora universitária, mãe de dois filhos já adultos e cuidadora da mãe, que tinha Alzheimer há cinco anos. Ela descrevia a rotina como "intensa mas com sentido". Sabia para onde ia.
+    </p>
+
+    <p class="body-text reveal">
+      Em março de 2021, sua mãe morreu. "Foi um alívio e uma culpa ao mesmo tempo", ela disse na primeira consulta. "E eu não me permiti sentir nenhum dos dois direito."
+    </p>
+
+    <p class="body-text reveal">
+      Dois meses depois, os primeiros sintomas: insônia, fadiga, um ganho de 7 quilos sem mudança alimentar. Em seguida: ansiedade difusa, intestino irregular, queda de cabelo. Depois: dores musculares, palpitações. E uma sensação que ela descreveu assim:
+    </p>
+
+    <div class="pull-quote reveal">
+      <p>"Era como se eu tivesse perdido meu lugar no mundo. Cuidei da minha mãe por cinco anos. Quando ela foi, eu não sabia mais quem eu era sem esse papel."</p>
+      <p class="attribution">— Renata, em consulta inicial</p>
+    </div>
+
+    <p class="body-text reveal">
+      Ela foi ao cardiologista (coração ok), ao endocrinologista (tireoide ok, hormônios "dentro do esperado para a faixa etária"), ao ginecologista (perimenopausa confirmada — "isso explica tudo", disseram). Recebeu sugestão de tomar repositores hormonais, antidepressivos, ansiolíticos. Tentou cada um. Nenhum chegou perto do que ela realmente sentia.
+    </p>
+
+    <div class="inline-quote reveal">
+      <p>"Ninguém perguntou o que aconteceu na minha vida antes dos sintomas começarem."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     ⑥ A INVESTIGAÇÃO
+══════════════════════════════════════════════ -->
+<section class="investigation">
+  <div class="container">
+    <span class="section-eyebrow reveal">A Consulta de Rastreamento</span>
+    <h3 class="narrative-headline reveal">O que a investigação revelou</h3>
+
+    <p class="body-text reveal">
+      Na Consulta de Rastreamento do Método CAUSA RAIZ, o caso de Renata foi mapeado pelos quatro pilares. O que emergiu não era uma doença isolada — era um padrão coerente que explicava tudo.
+    </p>
+
+    <div class="inv-grid">
+      <div class="inv-card bio reveal">
+        <div class="inv-card-label">Pilar Biológico</div>
+        <div class="inv-card-title">O corpo em fase de reparação</div>
+        <p>Adrenais sobrecarregadas após anos de cuidado intenso. Inflamação de base. Cortisol desregulado com pico noturno — explicando a insônia e o acúmulo de gordura abdominal. Carências de magnésio, vitamina D e B12. Intestino com flora comprometida.</p>
+        <div class="inv-finding">→ Hipótese: o organismo estava em processo ativo de reparação após a resolução do "conflito de cuidado" — a perda da mãe como evento disparador.</div>
+      </div>
+
+      <div class="inv-card psico reveal reveal-delay-1">
+        <div class="inv-card-label">Pilar Psicoemocional</div>
+        <div class="inv-card-title">Luto não processado</div>
+        <p>Perda da mãe vivida simultaneamente como alívio e culpa — duas emoções contraditórias que nunca encontraram espaço de expressão. Ferida de abandono reativada. Identidade construída ao redor do papel de cuidadora — papel que desapareceu.</p>
+        <div class="inv-finding">→ Hipótese: o corpo estava carregando um luto que a mente ainda não havia autorizado a ser sentido.</div>
+      </div>
+
+      <div class="inv-card mental reveal">
+        <div class="inv-card-label">Pilar Mental</div>
+        <div class="inv-card-title">A crença que mantinha tudo</div>
+        <p>"Se eu parar de ser forte, tudo vai desabar." Crença central que havia sustentado Renata por cinco anos de cuidado — e que agora a impedia de descansar, sentir, chorar e reorganizar. Postura no degrau de justificar: sabia que algo estava errado, mas explicava por que não podia mudar.</p>
+        <div class="inv-finding">→ Hipótese: o sistema nervoso não conseguia sair do modo de alerta porque a mente não havia autorizado a pausa.</div>
+      </div>
+
+      <div class="inv-card espir reveal reveal-delay-1">
+        <div class="inv-card-label">Pilar Espiritual</div>
+        <div class="inv-card-title">Identidade sem ancoragem</div>
+        <p>Com a saída dos filhos e a morte da mãe, Renata havia perdido dois papéis centrais que organizavam sua vida. Ainda dava aula, mas sentia o trabalho como obrigação, não como propósito. Virtude faltante identificada: esperança e perspectiva — a capacidade de imaginar quem ela era além do que fazia pelos outros.</p>
+        <div class="inv-finding">→ Hipótese: o vazio de sentido alimentava a ansiedade e retirava do organismo o sinal de que valia a pena se reorganizar.</div>
+      </div>
+    </div>
+
+    <div class="pull-quote reveal">
+      <p>A hipótese de origem: um luto não processado, vivido em isolamento, que desencadeou um conflito de identidade e manteve o sistema nervoso em estado de alerta por três anos — com o corpo fazendo o que podia para sustentar uma mulher que ainda não se havia dado permissão de parar.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     ⑦ O TRATAMENTO
+══════════════════════════════════════════════ -->
+<section class="treatment">
+  <div class="container">
+    <span class="section-eyebrow reveal">O plano de cuidado</span>
+    <h3 class="treatment-title reveal">
+      O que foi feito — e por quê cada parte importava
+    </h3>
+
+    <p class="body-text reveal">
+      O tratamento de Renata não foi um protocolo padrão de perimenopausa. Foi construído a partir da leitura integrativa do caso — com cada recurso servindo a uma camada específica do processo.
+    </p>
+
+    <div class="tx-grid">
+      <div class="tx-card reveal">
+        <span class="tx-icon">🌸</span>
+        <h4>Terapia Floral</h4>
+        <ul>
+          <li>Star of Bethlehem — para o choque do luto não integrado</li>
+          <li>Honeysuckle — para soltar o passado e o papel de cuidadora</li>
+          <li>Wild Oat — para encontrar nova direção de propósito</li>
+          <li>Gentian — para sustentar a esperança diante da dificuldade</li>
+          <li>Rock Water — para relaxar a rigidez da crença de ter que ser forte</li>
+        </ul>
+      </div>
+
+      <div class="tx-card reveal reveal-delay-1">
+        <span class="tx-icon">🌿</span>
+        <h4>Fitoterápicos e Suplementação</h4>
+        <ul>
+          <li>Ashwagandha — adaptógeno para regulação do cortisol e adrenais</li>
+          <li>Magnésio bisglicinato — regulação do SNA e qualidade do sono</li>
+          <li>Vitamina D3 + K2 — reposição de carência confirmada em exame</li>
+          <li>Complexo B metilado — suporte neurológico e energético</li>
+          <li>Probiótico multiestirpe — reequilíbrio da microbiota intestinal</li>
+        </ul>
+      </div>
+
+      <div class="tx-card reveal reveal-delay-2">
+        <span class="tx-icon">⚗️</span>
+        <h4>Fórmula Ortomolecular</h4>
+        <ul>
+          <li>Fórmula noturna com triptofano, magnésio e melatonina fisiológica — restauração do ciclo circadiano</li>
+          <li>Fórmula anti-inflamatória com cúrcuma, ômega-3 e NAC — redução da inflamação sistêmica</li>
+        </ul>
+      </div>
+
+      <div class="tx-card reveal">
+        <span class="tx-icon">🥗</span>
+        <h4>Alimentação e Hábitos</h4>
+        <ul>
+          <li>Protocolo anti-inflamatório — redução de açúcar, ultraprocessados e álcool</li>
+          <li>Fortalecimento do eixo intestino-cérebro — prebióticos, fibras, alimentos fermentados</li>
+          <li>Rituais de sono — janela de exposição à luz, hora de dormir consistente, tela desligada às 21h</li>
+          <li>Movimento progressivo — caminhadas leves nas primeiras semanas</li>
+        </ul>
+      </div>
+
+      <div class="tx-card reveal reveal-delay-1">
+        <span class="tx-icon">💬</span>
+        <h4>Trabalho Terapêutico</h4>
+        <ul>
+          <li>Nomeação do luto — permissão para sentir o que ficou represado por três anos</li>
+          <li>Reposicionamento da crença central — "posso ser forte e também vulnerável"</li>
+          <li>Investigação do que ficou sem expressão — raiva, alívio, culpa, saudade</li>
+          <li>Construção progressiva de uma nova identidade além do papel de cuidadora</li>
+        </ul>
+      </div>
+
+      <div class="tx-card reveal reveal-delay-2">
+        <span class="tx-icon">✨</span>
+        <h4>Propósito e Espiritual</h4>
+        <ul>
+          <li>Mapeamento das forças de assinatura — criatividade, amor, perspectiva</li>
+          <li>Exploração do que Renata queria criar a partir dali</li>
+          <li>Práticas de presença diária — escrita matinal, meditação simples</li>
+          <li>Reconexão com o que dava sentido — além do cuidar dos outros</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="timeline reveal">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Ciclo 1</div>
+        <div class="tl-title">Estabilização</div>
+        <div class="tl-text">Foco na regulação biológica e no início do trabalho emocional. Protocolo de sono, suplementação, florais para o luto. Renata dormiu mais de seis horas seguidas pela primeira vez em um ano e meio. "Não era perfeito, mas foi a primeira noite que me lembro de ter sonhado algo bom."</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Ciclo 2</div>
+        <div class="tl-title">Investigação profunda</div>
+        <div class="tl-text">Com o terreno mais estável, foi possível aprofundar o trabalho emocional. Renata trouxe à tona a culpa pelo alívio que sentiu quando a mãe morreu — algo que nunca havia dito para ninguém. Nomeá-la foi o momento de virada do processo. A inflamação começou a ceder. O intestino regulou.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-label">Ciclo 3</div>
+        <div class="tl-title">Reposicionamento</div>
+        <div class="tl-text">Trabalho da crença central e início da construção de nova identidade. Renata voltou a um projeto de escrita que havia abandonado dez anos atrás. "Eu parei de esperar que a vida voltasse ao que era — e comecei a perguntar o que ela podia ser agora." Energia de volta. Peso começou a ceder naturalmente.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     ⑧ PONTO B — A TRANSFORMAÇÃO
+══════════════════════════════════════════════ -->
+<section class="transformation">
+  <div class="container" style="position:relative;z-index:1">
+    <div class="story-tag point-b reveal">90 dias depois</div>
+
+    <h2 class="transformation-title reveal">
+      O que mudou — e por que<br>
+      <em>não foi milagre</em>
+    </h2>
+
+    <p class="body-text reveal" style="color:rgba(255,255,255,.55);font-family:'DM Sans',sans-serif;font-size:15px">
+      Nenhuma mudança aconteceu por acaso. Cada resultado foi consequência de um cuidado que foi até a raiz — não apenas tratou a superfície.
+    </p>
+
+    <div class="result-list reveal">
+      <div class="result-item">
+        <div class="result-label">Sono</div>
+        <div class="result-change">
+          <span class="result-before">Acordava 3× por noite</span>
+          <span class="result-arrow">→</span>
+          <span class="result-after">7h de sono contínuo</span>
+        </div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Energia</div>
+        <div class="result-change">
+          <span class="result-before">Exausta ao acordar</span>
+          <span class="result-arrow">→</span>
+          <span class="result-after">Energia estável ao longo do dia</span>
+        </div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Ansiedade</div>
+        <div class="result-change">
+          <span class="result-before">Difusa e constante</span>
+          <span class="result-arrow">→</span>
+          <span class="result-after">Episódica e gerenciável</span>
+        </div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Peso</div>
+        <div class="result-change">
+          <span class="result-before">+7kg em 2 anos</span>
+          <span class="result-arrow">→</span>
+          <span class="result-after">–4kg em 90 dias</span>
+        </div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Intestino</div>
+        <div class="result-change">
+          <span class="result-before">Irregular com dor</span>
+          <span class="result-arrow">→</span>
+          <span class="result-after">Regular e sem sintomas</span>
+        </div>
+      </div>
+      <div class="result-item">
+        <div class="result-label">Identidade</div>
+        <div class="result-change">
+          <span class="result-before">"Não sei mais quem sou"</span>
+          <span class="result-arrow">→</span>
+          <span class="result-after">Escrevendo seu primeiro livro</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimony-block reveal">
+      <p>"Eu não melhorei porque tomei o suplemento certo ou porque descobri a fórmula mágica. Eu melhorei porque pela primeira vez alguém me ajudou a ver o que estava sustentando tudo isso. E quando eu vi — o corpo finalmente pôde parar de gritar."</p>
+      <p class="who">— Renata · 90 dias após o início do processo</p>
+    </div>
+
+    <p class="body-text reveal" style="color:rgba(255,255,255,.55);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.7">
+      O caso de Renata não é exceção. É o que acontece quando o cuidado alcança a origem — não apenas a superfície. Quando os sintomas são lidos como mensagem, e não como inimigos. Quando o tratamento é construído para aquela pessoa específica, não para uma categoria diagnóstica.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     ⑨ COMO FUNCIONA NA PRÁTICA
+══════════════════════════════════════════════ -->
+<section class="how-it-works">
+  <div class="container">
+    <span class="section-eyebrow reveal">O processo</span>
+    <h2 class="how-title reveal">
+      Como o Método <em>CAUSA RAIZ</em><br>funciona na prática
+    </h2>
+
+    <p class="body-text reveal">
+      O processo começa com uma Consulta de Rastreamento — onde você chega com sua história, e sai com uma leitura clara do que está acontecendo e um caminho real para reorganizar a saúde. A partir daí, o acompanhamento acontece em ciclos de 28 dias, com profundidade progressiva.
+    </p>
+
+    <div class="phases-row">
+      <div class="phase reveal">
+        <div class="phase-num">1</div>
+        <h4>Rastreamento</h4>
+        <p>Você preenche a anamnese e fazemos a primeira leitura integrada do caso.</p>
+      </div>
+      <div class="phase reveal reveal-delay-1">
+        <div class="phase-num">2</div>
+        <h4>Devolutiva</h4>
+        <p>Você recebe a leitura dos pilares, a hipótese de origem e o plano do 1º ciclo.</p>
+      </div>
+      <div class="phase reveal reveal-delay-2">
+        <div class="phase-num">3</div>
+        <h4>Ciclos de 28 dias</h4>
+        <p>Acompanhamento mensal com ajuste progressivo conforme sua resposta.</p>
+      </div>
+      <div class="phase reveal reveal-delay-3">
+        <div class="phase-num">4</div>
+        <h4>Aprofundamento</h4>
+        <p>À medida que o terreno estabiliza, trabalhamos as camadas mais profundas.</p>
+      </div>
+      <div class="phase reveal reveal-delay-4">
+        <div class="phase-num">5</div>
+        <h4>Integração</h4>
+        <p>Você sai com autonomia — compreendendo seu processo e se sustentando.</p>
+      </div>
+    </div>
+
+    <div class="inline-quote reveal">
+      <p>Você não sai apenas com uma escuta. Sai com uma leitura e um caminho.</p>
+    </div>
+
+    <p class="body-text reveal">
+      Os recursos terapêuticos variam conforme o caso — podem incluir <strong>terapia floral</strong>, <strong>fitoterápicos</strong>, <strong>fórmulas ortomoleculares</strong>, <strong>medicamentos quando necessário</strong> e <strong>mudanças de alimentação e hábitos</strong>. Nenhum protocolo é padrão — cada prescrição serve ao que aquela pessoa, naquele momento, precisa.
+    </p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     ⑩ CTA
+══════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <span class="cta-eyebrow reveal">O próximo passo é seu</span>
+
+    <h2 class="cta-title reveal">
+      Você não precisa<br>
+      continuar <em>sem resposta.</em>
+    </h2>
+
+    <p class="cta-body reveal">
+      Se você chegou até aqui, provavelmente porque algo nessa história tocou em algo seu. O Método CAUSA RAIZ começa com uma conversa — e essa conversa começa com a Consulta de Rastreamento.
+    </p>
+
+    <div class="cta-what reveal">
+      <div class="cta-what-item"><div class="cta-check">✓</div>Leitura integrativa do seu caso</div>
+      <div class="cta-what-item"><div class="cta-check">✓</div>Investigação pelos 4 pilares</div>
+      <div class="cta-what-item"><div class="cta-check">✓</div>Hipótese de origem</div>
+      <div class="cta-what-item"><div class="cta-check">✓</div>Plano do 1º ciclo</div>
+    </div>
+
+    <a href="https://wa.me/5543988631805" target="_blank" class="cta-btn reveal">
+      Quero minha Consulta de Rastreamento
+      <span class="arrow">→</span>
+    </a>
+
+    <p class="cta-sub reveal">Tarsila Domene · Farmacêutica Clínica · Saúde Integrativa</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════════ -->
+<!-- ══════════════════════════════════════════════
+     SOBRE TARSILA
+══════════════════════════════════════════════ -->
+<section style="background:var(--w);padding:80px 0;border-top:1px solid var(--al)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:start" class="reveal">
+
+      <!-- Monograma / inicial decorativa -->
+      <div style="width:80px;height:80px;border-radius:50%;background:var(--v);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:4px">
+        <span style="font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:#fff;line-height:1">T</span>
+      </div>
+
+      <div>
+        <span style="font-family:'DM Sans',sans-serif;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--a);display:block;margin-bottom:12px">Quem está com você nesse processo</span>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:clamp(26px,4vw,40px);font-weight:400;color:var(--v);line-height:1.1;letter-spacing:-.01em;margin-bottom:20px">Tarsila Domene</h3>
+        <p style="font-family:'Lora',serif;font-size:16px;color:var(--ink2);line-height:1.8;margin-bottom:20px">
+          Farmacêutica Clínica com mais de 28 anos de atendimentos e mentorias, Tarsila construiu sua trajetória na interseção entre a rigor da ciência e a profundidade da saúde integrativa.
+        </p>
+        <p style="font-family:'Lora',serif;font-size:16px;color:var(--ink2);line-height:1.8;margin-bottom:32px">
+          Naturopata e Terapeuta Floral com pós-graduações em Terapia Floral, Acupuntura e Medicina Tradicional Chinesa, Ortomolecular e Psicologia Transpessoal — é também escritora, pesquisadora e professora na área de saúde integral, ministrando aulas e palestras há 25 anos.
+        </p>
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px">
+          <span style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--v);background:var(--all);border:1px solid var(--al);padding:5px 14px;border-radius:20px">Farmacêutica Clínica</span>
+          <span style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--v);background:var(--all);border:1px solid var(--al);padding:5px 14px;border-radius:20px">Naturopata</span>
+          <span style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--v);background:var(--all);border:1px solid var(--al);padding:5px 14px;border-radius:20px">Terapeuta Floral</span>
+          <span style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--v);background:var(--all);border:1px solid var(--al);padding:5px 14px;border-radius:20px">Acupuntura e MTC</span>
+          <span style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--v);background:var(--all);border:1px solid var(--al);padding:5px 14px;border-radius:20px">Ortomolecular</span>
+          <span style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--v);background:var(--all);border:1px solid var(--al);padding:5px 14px;border-radius:20px">Psicologia Transpessoal</span>
+          <span style="font-family:'DM Sans',sans-serif;font-size:12px;color:var(--v);background:var(--all);border:1px solid var(--al);padding:5px 14px;border-radius:20px">Escritora e Pesquisadora</span>
+        </div>
+
+        <div style="background:var(--cr);border-left:3px solid var(--a);padding:16px 22px;border-radius:0 3px 3px 0">
+          <p style="font-family:'Cormorant Garamond',serif;font-size:19px;font-style:italic;color:var(--v);line-height:1.55">
+            "Mais do que conhecimento técnico, o que guia meu trabalho é a capacidade de ouvir o que está por baixo do sintoma — e caminhar junto com cada pessoa até a raiz do que precisa ser cuidado."
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <p class="footer-name">Tarsila Domene</p>
+  <p class="footer-title">Farmacêutica Clínica · Saúde Integrativa</p>
+  <p class="footer-disclaimer">
+    O caso apresentado neste material foi adaptado com fins ilustrativos. Ele representa padrões clínicos reais observados na prática integrativa. Nenhuma parte deste material ou do método substitui avaliação médica individualizada. Pelo contrário, fazemos uma integração com o tratamento médico necessário ao caso.
+  </p>
+</footer>
+
+<script>
+// Scroll reveal
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Smooth cover fade-in on load
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.cover .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('visible'), 200 + i * 180);
+  });
+});
+</script>
+</body>
+</html>
